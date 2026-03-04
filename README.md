@@ -1,56 +1,133 @@
 🛒 Nexus Commerce | High-Performance E-Commerce Web API
- This is a professional RESTful API for an online store, built with ASP.NET Core 8. It’s designed to be fast, secure, and easy to maintain by following the Onion Architecture and industry best practices.
 
-🏗️ How it's Built (Architecture)
-Instead of putting everything in one place, I divided the project into 4 layers to keep the code organized:
+A professional RESTful E-Commerce API built with ASP.NET Core 8, designed to be fast, secure, scalable, and maintainable using Onion Architecture and industry best practices.
 
-Core: Contains the main business rules and entities (Products, Orders, etc.).
+🏗️ Architecture Overview (Onion Architecture)
 
-Repository: Handles everything related to the Database and data storage.
+The project follows a clean layered structure to ensure separation of concerns and maintainability:
 
-Shared: A helper layer for common tools used across the project.
+🔹 Core
 
-API: The front face that handles requests and talks to the outside world.
+Contains the main business logic and domain entities such as:
+
+Products
+
+Orders
+
+Customers
+
+Delivery Methods
+
+This layer has no dependency on external frameworks.
+
+🔹 Repository (Infrastructure Layer)
+
+Handles:
+
+Database operations
+
+Entity Framework Core configurations
+
+Data persistence logic
+
+🔹 Shared
+
+Contains:
+
+Common utilities
+
+DTOs
+
+Result pattern implementation
+
+Cross-cutting concerns
+
+🔹 API
+
+The presentation layer that:
+
+Exposes RESTful endpoints
+
+Handles HTTP requests & responses
+
+Manages authentication & authorization
 
 🛠️ Tech Stack & Tools
-Framework: .NET 8.0 & EF Core.
 
-Database: MS SQL Server.
+Framework: .NET 8.0
 
-Speed: Redis (Used to make the Shopping Cart super fast).
+ORM: Entity Framework Core
 
-Security: JWT (Tokens) & Identity Framework for user login.
+Database: Microsoft SQL Server
 
-Payments: Stripe API for secure credit card checkout.
+Caching: Redis (for high-performance basket management)
 
-Documentation: Swagger UI (To test the API easily).
+Authentication: JWT & ASP.NET Core Identity
+
+Payments: Stripe API
+
+API Documentation: Swagger UI
 
 🌟 Main Features
-1. Products & Discovery
-Smart Search: Find products by brand or type.
+🛍️ Product Management & Discovery
 
-Easy Browsing: Built-in sorting (price/name) and pagination (pages).
+Smart search by brand or type
 
-2. Shopping Cart (Basket)
-Fast performance using Redis memory storage.
+Sorting (Price / Name)
 
-Users can add, update, or clear their cart easily.
+Pagination support
 
-3. Checkout & Payments 💳
-Integrated with Stripe for real-world payment processing.
+Clean filtering system
 
-Automatically calculates totals, taxes, and shipping fees.
+🛒 Shopping Cart (Basket)
 
-4. User Accounts
-Secure Login and Sign-up.
+High-speed cart management using Redis
 
-Saves user addresses for faster future checkouts.
+Add / Update / Remove items
 
-💎 Why this code is "Clean"?
-Generic Repository: To avoid repeating code for database operations.
+Clear basket functionality
 
-Unit of Work: To make sure all database changes happen safely at once.
+Persistent cart per user
 
-Result Pattern: The API always gives a clear "Success" or "Error" message.
+💳 Checkout & Payments
 
-AutoMapper: To move data smoothly between layers without manual copying.
+Secure Stripe integration
+
+Automatic total calculation
+
+Shipping & tax handling
+
+Order creation after successful payment
+
+👤 User Accounts
+
+Secure Registration & Login
+
+JWT-based authentication
+
+Saved user addresses
+
+Protected endpoints
+
+💎 Clean Code Principles Used
+✔️ Generic Repository Pattern
+
+Reduces code duplication and centralizes database operations.
+
+✔️ Unit of Work Pattern
+
+Ensures transactional consistency when saving changes.
+
+✔️ Result Pattern
+
+Provides standardized API responses (Success / Failure handling).
+
+✔️ AutoMapper
+
+Handles object mapping between Entities and DTOs efficiently.
+
+✔️ Separation of Concerns
+
+Each layer has a single responsibility, improving scalability and maintainability.
+
+
