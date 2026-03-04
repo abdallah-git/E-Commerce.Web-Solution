@@ -1,28 +1,64 @@
-🛒 Nexus Commerce
-High-Performance E-Commerce Web API
+🛒 Nexus Commerce (E-Commerce Web API)
 
-A professional RESTful E-Commerce API built with ASP.NET Core 8, designed to be fast, secure, scalable, and maintainable using Onion Architecture.
+An enterprise-level E-Commerce RESTful API designed to deliver high performance, security, and scalability.
+Built using ASP.NET Core 8 and structured with Onion Architecture to ensure clean separation of concerns and long-term maintainability.
 
-🏗️ Architecture Overview
-🔹 Core
+🚀 Key Features
+🛍️ Product Management
 
-Contains business logic and domain entities (Products, Orders, Customers, Delivery Methods).
+Smart search by brand or type
 
-🔹 Repository
+Sorting (Price / Name)
 
-Handles database operations and Entity Framework Core configurations.
+Pagination & filtering support
 
-🔹 Shared
+🛒 Basket Management
 
-Includes DTOs, utilities, and shared tools used across layers.
+High-speed cart storage using Redis
 
-🔹 API
+Add, update, remove, or clear items
 
-Exposes REST endpoints and manages authentication & authorization.
+Persistent basket per user
 
-🛠️ Tech Stack
+💳 Secure Checkout & Payments
 
-.NET 8
+Stripe integration for real-world payments
+
+Automatic calculation of totals, taxes, and shipping
+
+Order creation after successful payment
+
+👤 User & Authentication
+
+Secure registration & login
+
+JWT-based authentication
+
+Saved addresses for faster checkout
+
+🏗️ Technical Architecture
+
+The project follows the Onion Architecture pattern to maintain clean and scalable code structure:
+
+🔹 Core Layer
+
+Contains domain entities and business rules (Products, Orders, Delivery Methods, etc.).
+
+🔹 Repository Layer
+
+Handles database operations and data persistence using EF Core.
+
+🔹 Shared Layer
+
+Includes DTOs, Result Pattern implementation, and shared utilities.
+
+🔹 API Layer
+
+Exposes RESTful endpoints and manages authentication & authorization.
+
+🛠️ Technologies Used
+
+C# | ASP.NET Core 8
 
 Entity Framework Core
 
@@ -30,52 +66,17 @@ SQL Server
 
 Redis
 
-JWT & Identity
+JWT Authentication & Identity
 
 Stripe API
 
-Swagger
+Swagger UI
 
-🌟 Main Features
-🛍️ Products & Discovery
+💎 Clean Code & Design Patterns
 
-Smart search
+Generic Repository Pattern
 
-Sorting
-
-Pagination
-
-Filtering
-
-🛒 Shopping Cart
-
-Redis-based basket storage
-
-Add / Update / Remove items
-
-Clear cart
-
-💳 Payments
-
-Stripe integration
-
-Automatic totals calculation
-
-Secure checkout
-
-👤 User Accounts
-
-Registration & Login
-
-JWT Authentication
-
-Saved addresses
-
-💎 Clean Code Principles
-
-Generic Repository
-
-Unit of Work
+Unit of Work Pattern
 
 Result Pattern
 
