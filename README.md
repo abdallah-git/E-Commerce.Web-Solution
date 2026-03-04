@@ -1,133 +1,84 @@
-🛒 Nexus Commerce | High-Performance E-Commerce Web API
+🛒 Nexus Commerce
+High-Performance E-Commerce Web API
 
-A professional RESTful E-Commerce API built with ASP.NET Core 8, designed to be fast, secure, scalable, and maintainable using Onion Architecture and industry best practices.
+A professional RESTful E-Commerce API built with ASP.NET Core 8, designed to be fast, secure, scalable, and maintainable using Onion Architecture.
 
-🏗️ Architecture Overview (Onion Architecture)
-
-The project follows a clean layered structure to ensure separation of concerns and maintainability:
-
+🏗️ Architecture Overview
 🔹 Core
 
-Contains the main business logic and domain entities such as:
+Contains business logic and domain entities (Products, Orders, Customers, Delivery Methods).
 
-Products
+🔹 Repository
 
-Orders
-
-Customers
-
-Delivery Methods
-
-This layer has no dependency on external frameworks.
-
-🔹 Repository (Infrastructure Layer)
-
-Handles:
-
-Database operations
-
-Entity Framework Core configurations
-
-Data persistence logic
+Handles database operations and Entity Framework Core configurations.
 
 🔹 Shared
 
-Contains:
-
-Common utilities
-
-DTOs
-
-Result pattern implementation
-
-Cross-cutting concerns
+Includes DTOs, utilities, and shared tools used across layers.
 
 🔹 API
 
-The presentation layer that:
+Exposes REST endpoints and manages authentication & authorization.
 
-Exposes RESTful endpoints
+🛠️ Tech Stack
 
-Handles HTTP requests & responses
+.NET 8
 
-Manages authentication & authorization
+Entity Framework Core
 
-🛠️ Tech Stack & Tools
+SQL Server
 
-Framework: .NET 8.0
+Redis
 
-ORM: Entity Framework Core
+JWT & Identity
 
-Database: Microsoft SQL Server
+Stripe API
 
-Caching: Redis (for high-performance basket management)
-
-Authentication: JWT & ASP.NET Core Identity
-
-Payments: Stripe API
-
-API Documentation: Swagger UI
+Swagger
 
 🌟 Main Features
-🛍️ Product Management & Discovery
+🛍️ Products & Discovery
 
-Smart search by brand or type
+Smart search
 
-Sorting (Price / Name)
+Sorting
 
-Pagination support
+Pagination
 
-Clean filtering system
+Filtering
 
-🛒 Shopping Cart (Basket)
+🛒 Shopping Cart
 
-High-speed cart management using Redis
+Redis-based basket storage
 
 Add / Update / Remove items
 
-Clear basket functionality
+Clear cart
 
-Persistent cart per user
+💳 Payments
 
-💳 Checkout & Payments
+Stripe integration
 
-Secure Stripe integration
+Automatic totals calculation
 
-Automatic total calculation
-
-Shipping & tax handling
-
-Order creation after successful payment
+Secure checkout
 
 👤 User Accounts
 
-Secure Registration & Login
+Registration & Login
 
-JWT-based authentication
+JWT Authentication
 
-Saved user addresses
+Saved addresses
 
-Protected endpoints
+💎 Clean Code Principles
 
-💎 Clean Code Principles Used
-✔️ Generic Repository Pattern
+Generic Repository
 
-Reduces code duplication and centralizes database operations.
+Unit of Work
 
-✔️ Unit of Work Pattern
+Result Pattern
 
-Ensures transactional consistency when saving changes.
+AutoMapper
 
-✔️ Result Pattern
-
-Provides standardized API responses (Success / Failure handling).
-
-✔️ AutoMapper
-
-Handles object mapping between Entities and DTOs efficiently.
-
-✔️ Separation of Concerns
-
-Each layer has a single responsibility, improving scalability and maintainability.
-
-
+Separation of Concerns
