@@ -1,62 +1,56 @@
 🛒 Nexus Commerce | High-Performance E-Commerce Web API
-A scalable, production-ready RESTful API built with ASP.NET Core 8.0
+ This is a professional RESTful API for an online store, built with ASP.NET Core 8. It’s designed to be fast, secure, and easy to maintain by following the Onion Architecture and industry best practices.
 
-This project is a sophisticated e-commerce backend solution engineered to handle complex business logic, secure payments, and high-concurrency data management. Developed with a focus on Clean Code principles and Domain-Driven Design (DDD) concepts.
+🏗️ How it's Built (Architecture)
+Instead of putting everything in one place, I divided the project into 4 layers to keep the code organized:
 
-🏛️ Architectural Blueprint: Onion Layered Pattern
-The system is built using Onion Architecture to ensure the core business logic remains decoupled from external frameworks and UI concerns, maximizing testability and maintainability.
+Core: Contains the main business rules and entities (Products, Orders, etc.).
 
-Core (Domain & Application): The engine room. Contains POCO entities, business-specific logic, and service abstractions (Interfaces).
+Repository: Handles everything related to the Database and data storage.
 
-Infrastructure (Persistence): Powered by EF Core, this layer handles data access, migrations, and the implementation of repository patterns.
+Shared: A helper layer for common tools used across the project.
 
-Shared Kernel: A cross-cutting library providing global utilities, custom exception types, and standardized response models.
+API: The front face that handles requests and talks to the outside world.
 
-Presentation (Web API): The entry point. Manages HTTP protocols, DTO mapping, and middleware orchestration.
+🛠️ Tech Stack & Tools
+Framework: .NET 8.0 & EF Core.
 
-💎 Engineering Patterns & Best Practices
-Result Pattern: Standardized operation responses to eliminate exception-driven flow, improving API predictability.
+Database: MS SQL Server.
 
-Specification Pattern: A powerful approach to encapsulate query logic (filtering, sorting, and paging) into reusable objects.
+Speed: Redis (Used to make the Shopping Cart super fast).
 
-Unit of Work & Generic Repository: Centralized data transactions to ensure "all-or-nothing" database integrity.
+Security: JWT (Tokens) & Identity Framework for user login.
 
-Global Error Handling: Middleware-based exception management for consistent, secure API responses.
+Payments: Stripe API for secure credit card checkout.
 
-🛠️ The Tech Stack
-Runtime: .NET 8.0 (C#)
+Documentation: Swagger UI (To test the API easily).
 
-Data Store: MS SQL Server (Relational) & Redis (In-memory for fast Basket management)
+🌟 Main Features
+1. Products & Discovery
+Smart Search: Find products by brand or type.
 
-Security: ASP.NET Core Identity & JWT (JSON Web Tokens)
+Easy Browsing: Built-in sorting (price/name) and pagination (pages).
 
-Mapping: AutoMapper for seamless Object-to-Object transformation.
+2. Shopping Cart (Basket)
+Fast performance using Redis memory storage.
 
-Payment Gateway: Stripe API Integration.
+Users can add, update, or clear their cart easily.
 
-Documentation: Swagger / OpenAPI.
+3. Checkout & Payments 💳
+Integrated with Stripe for real-world payment processing.
 
-🚀 Key Modules & Capabilities
-🔑 1. Identity & Access Management
-Secure authentication using JWT with role-based authorization.
+Automatically calculates totals, taxes, and shipping fees.
 
-Profile management including user-specific shipping address persistence.
+4. User Accounts
+Secure Login and Sign-up.
 
-📦 2. Intelligent Product Catalog
-Advanced Querying: Dynamic filtering by Brand/Type.
+Saves user addresses for faster future checkouts.
 
-Smart Sorting: Order by price, name, or relevance.
+💎 Why this code is "Clean"?
+Generic Repository: To avoid repeating code for database operations.
 
-Pagination: Optimized data fetching for smooth frontend performance.
+Unit of Work: To make sure all database changes happen safely at once.
 
-⚡ 3. High-Speed Basket (Redis Powered)
-Leverages Redis for sub-millisecond cart operations.
+Result Pattern: The API always gives a clear "Success" or "Error" message.
 
-Persistent basket states across sessions for a seamless user journey.
-
-💳 4. Financial & Checkout Pipeline
-Stripe Integration: Secure Payment Intent creation and automated status synchronization.
-
-Automated Logistics: Dynamic calculation of subtotals, shipping costs, and tax.
-
-Order History: Comprehensive tracking of past orders and real-time status updates.
+AutoMapper: To move data smoothly between layers without manual copying.
